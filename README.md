@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/logo.svg" width="96" alt="Logo del portafolio" />
   <h1>Portafolio Interactivo</h1>
-  <p><b>Portafolio personal de una sola página en React: presentación, proyectos, habilidades, servicios, experiencia y certificados, con tema oscuro neón y animaciones.</b></p>
+  <p><b>Plantilla de portafolio personal de una sola página en React, lista para adaptar: presentación, conocimientos, casos, competencias, servicios, trayectoria, credenciales y sobre mí.</b></p>
   <img src="https://img.shields.io/badge/estado-funcional%20(en%20mejora)-0891b2?style=for-the-badge" alt="Estado: funcional, en mejora" />
   <img src="https://img.shields.io/badge/React-18-61dafb?style=for-the-badge&logo=react&logoColor=black" alt="React 18" />
   <img src="https://img.shields.io/badge/Vite-5-646cff?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 5" />
@@ -20,24 +20,41 @@
   </p>
 </div>
 
+> ✏️ **Es una plantilla de ejemplo.** El nombre, los textos, la foto y los casos que trae son una muestra: cámbialos por los tuyos antes de publicar tu versión (ver [Cómo adaptarla](#-cómo-adaptarla)).
+
 Sitio estático (SPA) construido con React, Vite y Tailwind. Toda la información está escrita directamente en los componentes: **no hay backend, base de datos ni CMS**. El «asistente IA» del sitio es un conjunto de respuestas predefinidas, no un modelo de lenguaje.
 
 ## 🎬 Vista rápida
 
-No se incluyen capturas: la portada muestra una fotografía y datos personales reales. El recorrido de la página es:
+🔗 [Ver el ejemplo en línea](https://luiss2080.github.io/PortafolioPublic/)
+
+| **Competencias** | **Servicios** |
+|:---:|:---:|
+| <img src="docs/screenshots/web-competencias.jpg" width="420" alt="Sección de competencias en cuatro tarjetas" /> | <img src="docs/screenshots/web-servicios.jpg" width="420" alt="Sección de servicios con cuatro tarjetas" /> |
+
+Recorrido de la página:
 
 ```text
-Navbar (Inicio · Proyectos · Habilidades · Servicios · Experiencia · Certificados · Sobre mí, tema claro/oscuro, botón «Descargar CV»)
-  └─ Hero ............ presentación, redes sociales, botones «Ver mi trabajo» / «Certificados»
-  └─ TechCarousel .... carrusel de tecnologías
-  └─ Projects ........ galería filtrable por categoría (SaaS, Full Stack, Frontend, Backend, Mobile)
-  └─ Skills .......... habilidades por categoría con iconos
-  └─ Services ........ servicios ofrecidos
-  └─ Experience ...... trayectoria
-  └─ Certificates .... certificados
-  └─ About ........... sobre mí
-Widgets flotantes: atajo a WhatsApp + chat con respuestas predefinidas
+Navbar
+  └─ CommercialHero ........... presentación y llamadas a la acción
+  └─ TechCarousel ............. conocimientos
+  └─ CommercialProjects ....... casos con filtro por categoría
+  └─ ProfessionalSkills ....... competencias
+  └─ BusinessSolutions ........ servicios
+  └─ ProfessionalTrajectory ... trayectoria
+  └─ Certificates ............. credenciales
+  └─ ExecutiveProfile ......... sobre mí
+Footer · Widgets flotantes: WhatsApp y chat con respuestas predefinidas
 ```
+
+## ✏️ Cómo adaptarla
+
+1. Haz un fork o copia del repositorio.
+2. Cambia los textos en los componentes de `src/components/` de la lista anterior.
+3. Reemplaza la foto y las imágenes de `public/img/`.
+4. Pon tus datos de contacto en `CommercialHero`, `BusinessSolutions`, `CommercialProjects`, `Navbar`, `FloatingWidgets` y `Footer`.
+5. Si cambias el nombre del repositorio, actualiza `base` en `vite.config.js`.
+6. Quita `pdf/CurriculumLuis.pdf` o reemplázalo por tu currículum.
 
 ## ✨ Características
 
@@ -46,9 +63,8 @@ Widgets flotantes: atajo a WhatsApp + chat con respuestas predefinidas
 | Secciones | 8 componentes de sección en `src/components/` orquestados desde `src/App.jsx` |
 | Animaciones | `framer-motion`, tarjetas con inclinación (`react-parallax-tilt`) y fondo de partículas (`@tsparticles`) |
 | Tema | Interruptor claro/oscuro en la barra de navegación (estado local del componente `Navbar`) |
-| Proyectos | 30 tarjetas con filtro por categoría (ver [limitaciones](#-lo-que-todavía-no-existe)) |
+| Casos | Tarjetas con filtro por categoría (`CommercialProjects`) |
 | Widgets flotantes | Botón de WhatsApp y chat con reglas por palabras clave (sin llamadas a ninguna API) |
-| Descarga de CV | Botón que apunta a `pdf/CurriculumLuis.pdf` |
 | Despliegue | Workflow de GitHub Actions que compila y publica en GitHub Pages en cada push a `main` |
 
 ## 🏗️ Arquitectura
@@ -58,14 +74,14 @@ flowchart TD
     M["main.jsx"] --> A["App.jsx"]
     A --> N["Navbar"]
     A --> F["FloatingWidgets"]
-    A --> H["Hero"]
+    A --> H["CommercialHero"]
     A --> T["TechCarousel"]
-    A --> P["Projects"]
-    A --> S["Skills"]
-    A --> SV["Services"]
-    A --> E["Experience"]
+    A --> P["CommercialProjects"]
+    A --> S["ProfessionalSkills"]
+    A --> SV["BusinessSolutions"]
+    A --> E["ProfessionalTrajectory"]
     A --> C["Certificates"]
-    A --> AB["About"]
+    A --> AB["ExecutiveProfile"]
     A --> FO["Footer"]
     H -.-> PB["ParticlesBackground"]
 ```
@@ -77,11 +93,10 @@ flowchart TD
 .github/workflows/deploy.yml   # build + publicación en GitHub Pages
 src/
   App.jsx, main.jsx, index.css
-  components/                  # Hero, Projects, Skills, Services, Experience, Certificates, About, ...
+  components/                  # CommercialHero, CommercialProjects, ProfessionalSkills, ...
   public/img/                  # imágenes usadas por los componentes
 pdf/                           # currículum en PDF
-dist/index.html                # salida de build comprometida en el repo
-vite.config.js                 # base '/portafolio/' para GitHub Pages
+vite.config.js                 # base '/PortafolioPublic/' para GitHub Pages
 tailwind.config.js             # paleta neón (cyan-glow, deep-black, ...)
 ```
 
@@ -96,12 +111,12 @@ tailwind.config.js             # paleta neón (cyan-glow, deep-black, ...)
 
 ```bash
 npm install
-npm run dev        # servidor de desarrollo (Vite); abre http://localhost:5173/portafolio/
+npm run dev        # servidor de desarrollo (Vite); abre http://localhost:5173/PortafolioPublic/
 npm run build      # genera dist/ (verificado: compila correctamente)
 npm run preview    # sirve el build
 ```
 
-La ruta base es `/portafolio/` (configurada en `vite.config.js` para GitHub Pages), así que en local la URL incluye ese prefijo.
+La ruta base es `/PortafolioPublic/` (configurada en `vite.config.js` para GitHub Pages), así que en local la URL incluye ese prefijo.
 
 ## 🧪 Pruebas
 
@@ -113,11 +128,9 @@ Al ser un sitio estático no maneja secretos ni sesiones. Aviso de privacidad: e
 
 ## 🚧 Lo que todavía no existe
 
-- **Los proyectos de la galería son datos de ejemplo**: títulos, estrellas, forks, ramas y fechas («hace 2 días») están escritos a mano en `Projects.jsx`, y todos los enlaces de repositorio y demo apuntan a `#`. No representan repositorios reales.
+- **Todo el contenido es de ejemplo**: textos, casos, cifras y foto están escritos en los componentes; no representan resultados verificados.
 - **El asistente IA no usa IA**: responde por coincidencia de palabras clave.
-- **Botón «Descargar CV»**: usa `BASE_URL + pdf/CurriculumLuis.pdf`, pero el PDF vive en `pdf/` en la raíz y no en `public/`, así que Vite no lo copia al build; el enlace probablemente falle en la versión publicada (no verificado en producción).
 - Sin ESLint configurado, sin tests, sin formulario de contacto funcional.
-- `dist/index.html` está comprometido aunque es un artefacto de build.
 
 ## 🤝 Contribuir
 
